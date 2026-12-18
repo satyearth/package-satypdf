@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Omit SatyPDF export commands and saved confirmations from PDF and DOCX while preserving unrelated code and outputs in mixed cells.
+
 ## 1.0.0
 
 - Export saved notebooks to Botanical PDF and DOCX with all six existing calls. Keep the returned path, avoid overwriting documents, and display a single success result in notebook views.

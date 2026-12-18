@@ -20,6 +20,7 @@ from satypdf.errors import (
     NotebookNotFoundError,
     UnsupportedOutputError,
 )
+from satypdf.feedback import notebook_result
 
 V4 = nbformat.v4
 
@@ -31,6 +32,41 @@ def _saved(path: Path, *cells: object) -> bytes:
 
 def _pdf_text(path: Path) -> str:
     return "\n".join(page.extract_text() for page in PdfReader(path).pages)
+
+
+def test_both_documents_omit_all_export_variants_and_saved_feedback(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    source = tmp_path / "analysis.ipynb"
+    target = tmp_path / "private.docx"
+    result = notebook_result(target, target, "Jupyter", tmp_path)
+    status = V4.new_output("execute_result", data=result._repr_mimebundle_(), execution_count=7)
+    original = _saved(
+        source,
+        V4.new_markdown_cell("Example: `satypdf.export()`"),
+        *[
+            V4.new_code_cell(f"import satypdf\nsatypdf.export({arg})", outputs=[status])
+            for arg in ("", "'pdf'", "'docs'", "'one.pdf'", "'two.docs'", "'three.docx'")
+        ],
+        V4.new_code_cell(
+            "total = 42\nsatypdf.export('private.docs')",
+            outputs=[
+                V4.new_output("stream", text="First saved output\n"),
+                status,
+                V4.new_output("stream", text="Last saved output\n"),
+            ],
+        ),
+    )
+    pdf = _pdf_text(satypdf.export()).replace("\xa0", " ")
+    doc = Document(satypdf.export("docs"))
+    word = "\n".join(p.text for p in doc.paragraphs) + "\n".join(
+        cell.text for table in doc.tables for row in table.rows for cell in row.cells
+    )
+    for text in (pdf, word):
+        assert text.count("satypdf.export") == 1
+        assert "Example:" in text and "satypdf.export()" in text
+        assert "Exported" not in text and "private.docx" not in text
+        assert text.index("total = 42") < text.index("First saved") < text.index("Last saved")
+    assert source.read_bytes() == original
 
 
 def test_pdf_keeps_emoji_and_markdown_text_searchable(tmp_path, monkeypatch):

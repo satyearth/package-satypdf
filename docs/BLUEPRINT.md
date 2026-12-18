@@ -36,9 +36,14 @@ project.
   local path, or the only notebook in a standalone process's directory.
 - `notebook_context.py`: Read editor and kernel identity clues available in the
   running process. Cell IDs can corroborate a path or reveal a conflict.
-- `extraction.py`: Validate the saved notebook, retain cells in source order,
-  omit standalone export calls and explicitly tagged export cells, and retain
-  the original MIME bundles for the remaining saved outputs.
+- `extraction.py`: Validate the saved notebook and omit dedicated or explicitly
+  tagged export cells. In mixed Python cells, use top-level AST statements and
+  UTF-8 source offsets to remove recognized export calls and reporting statements.
+  Keep unrelated source and saved MIME bundles in order. Both renderers use
+  this filtered snapshot.
+- `feedback.py`: Format notebook results and recognize complete saved confirmations
+  in mixed cells with a recognized export. Check the label against the absolute
+  path and preserve bundles containing additional representations.
 - `arguments.py`: Parse format-only and custom filename arguments into a
   normalized output format and path.
 - `errors.py`: Provide specific errors for unsupported inputs, missing or

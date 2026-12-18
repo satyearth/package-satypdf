@@ -283,3 +283,16 @@ manually published to [PyPI](https://pypi.org/project/satypdf/0.2.2/) on
 Version 1.0.0 descends from RC3 at fb139f2, including the RC1 and RC2 fixes. The user reported successful PDF and DOCX exports in all five notebook frontends. Independent local frontend, adapter and cross-platform evidence is recorded in COMPATIBILITY.md. The stable release shortens the freshness warning and Colab picker prompt and adds the beginner-friendly installation and usage guide. PR #1 merged into `main`, obsolete branches were deleted, local `dist/` retains only `1.0.0` artifacts, GitHub release `v1.0.0` was synchronized with `main` (`b218968`), and `satypdf 1.0.0` was published to [PyPI](https://pypi.org/project/satypdf/1.0.0/) and verified post-publication (metadata, `Documentation` URL, SHA-256 parity with GitHub `v1.0.0`, clean isolated `pip install satypdf==1.0.0`, `pip check`, and offline six-variant export with source preservation).
 
 Stable validation passed 106 local tests, Ruff, all 12 OS/Python matrix jobs, upgrades from published 0.2.1 and 0.2.2, pip check and the third-party dependency audit. All six wheel calls preserved saved contents offline and refused collisions. Visually reviewed the PDF and a read-only Microsoft Word rendering. Two tracked-source builds matched byte for byte and passed strict Twine and archive checks. [Validation run](https://github.com/satyearth/satypdf/actions/runs/48785124569)
+
+## Unreleased export-cell fix
+
+- The user reported export commands and confirmations appearing in documents.
+  Shared extraction now removes recognized top-level exports from mixed cells
+  and skips dedicated export cells for all six calls.
+- Verified locally on Windows with Python 3.12.10. Ruff, 137 tests and
+  `pip check` passed. `pip-audit` found no known vulnerabilities in the
+  isolated environment's third-party dependencies.
+- Inspected the generated PDF and a read-only copy in Microsoft Word.
+  Both preserved the Markdown example, calculation and unrelated outputs.
+  Saved feedback tests covered Jupyter, VS Code, Colab and Kaggle formats.
+  Live frontend sessions were not repeated for this fix.

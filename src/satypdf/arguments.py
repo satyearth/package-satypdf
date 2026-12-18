@@ -8,6 +8,8 @@ from pathlib import Path, PureWindowsPath
 from satypdf.errors import UnsupportedFormatError
 
 WINDOWS_DEVICE_NAME = re.compile(r"CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³]", re.IGNORECASE)
+FORMAT_NAMES = {"pdf", "docs"}
+EXPORT_SUFFIXES = {".pdf", ".docs", ".docx"}
 
 
 class ExportFormat(str, Enum):
@@ -38,12 +40,12 @@ def parse_export_argument(
         format_ = ExportFormat.PDF
     elif not isinstance(argument, str):
         raise UnsupportedFormatError("Export destination must be a filename or format string.")
-    elif argument.lower() in {"pdf", "docs"}:
+    elif argument.lower() in FORMAT_NAMES:
         format_ = _format_from_name(argument)
     else:
         output_path = Path(argument).expanduser()
         suffix = output_path.suffix.lower()
-        if suffix not in {".pdf", ".docs", ".docx"}:
+        if suffix not in EXPORT_SUFFIXES:
             raise UnsupportedFormatError(
                 "Use satypdf.export() for PDF, satypdf.export(\"docs\") for Word, "
                 "or enter a filename ending in .pdf, .docs, or .docx."

@@ -4,13 +4,15 @@ import ast
 import os
 from copy import deepcopy
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import nbformat
 
+from satypdf.arguments import EXPORT_SUFFIXES, FORMAT_NAMES
 from satypdf.design.markdown import parse_markdown, title_text
 from satypdf.errors import NotebookReadError
+from satypdf.feedback import is_export_feedback
 
 EXPORT_CELL_TAG = "satypdf-export"
 MAX_NOTEBOOK_BYTES = 256 * 1024 * 1024
@@ -89,20 +91,22 @@ def extract_snapshot(resolved_path: Path, notebook: nbformat.NotebookNode) -> Ex
     cells: list[NotebookCell] = []
     for cell in notebook.cells:
         tags = tuple(cell.get("metadata", {}).get("tags", ()))
-        if EXPORT_CELL_TAG in tags or (
-            cell.cell_type == "code"
-            and is_export_only(cell.source)
-        ):
+        if EXPORT_CELL_TAG in tags:
             continue
-        saved_outputs = tuple(
-            deepcopy(dict(output)) for output in cell.get("outputs", ())
-        )
+        source = cell.source
+        outputs = cell.get("outputs", ())
+        if cell.cell_type == "code":
+            source = _without_exports(source)
+            if source is None:
+                continue
+            if source != cell.source:
+                outputs = [output for output in outputs if not is_export_feedback(output)]
         cells.append(
             NotebookCell(
                 cell_type=cell.cell_type,
-                source=cell.source,
+                source=source,
                 execution_count=cell.get("execution_count"),
-                outputs=saved_outputs,
+                outputs=tuple(deepcopy(dict(output)) for output in outputs),
                 tags=tags,
                 attachments=deepcopy(dict(cell.get("attachments", {}))),
             )
@@ -137,67 +141,117 @@ def extract_snapshot(resolved_path: Path, notebook: nbformat.NotebookNode) -> Ex
 
 
 def is_export_only(source: str) -> bool:
+    return _without_exports(source) is None
+
+
+def _without_exports(source: str) -> str | None:
+    """Return original or trimmed source, or None for a dedicated export cell."""
     if "satypdf" not in source:
-        return False
+        return source
     try:
         statements = ast.parse(source).body
-    except SyntaxError:
-        return False
-    if not statements:
-        return False
-    first = statements[0]
-    if (
-        isinstance(first, ast.Import) and len(first.names) == 1
-        and first.names[0].name == "satypdf" and first.names[0].asname is None
-    ):
-        statements = statements[1:]
-    names: set[str] = set()
-    exported = False
-    for statement in statements:
-        if isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Name):
-            if len(statement.targets) != 1 or not _export_call(statement.value):
-                return False
-            names.add(statement.targets[0].id)
-            exported = True
-        elif isinstance(statement, ast.Expr):
-            value = statement.value
-            if _export_call(value):
-                exported = True
-            elif isinstance(value, ast.Name) and value.id in names:
+    except (SyntaxError, ValueError, RecursionError):
+        return source
+
+    bindings = {"satypdf": "module"}
+    imports: dict[ast.stmt, str] = {}
+    omit: set[ast.stmt] = set()
+    used: set[str] = set()
+    for stmt in statements:
+        match stmt:
+            case ast.Import(names=[ast.alias(name="satypdf", asname=alias)]):
+                name = alias or "satypdf"
+                bindings[name] = "module"
+                imports[stmt] = name
                 continue
-            elif _simple_call(value, "print"):
-                argument = value.args[0]
-                if _simple_call(argument, "str"):
-                    argument = argument.args[0]
-                if _export_call(argument):
-                    exported = True
-                elif not isinstance(argument, ast.Name) or argument.id not in names:
-                    return False
-            else:
-                return False
-        else:
-            return False
-    return exported
+            case ast.ImportFrom(
+                module="satypdf", level=0, names=[ast.alias(name="export", asname=alias)]
+            ):
+                name = alias or "export"
+                bindings[name] = "function"
+                imports[stmt] = name
+                continue
+            case ast.Assign(
+                targets=[ast.Name(id=name)], value=value
+            ) if _export_call(value, bindings):
+                bindings[name] = "result"
+                omit.add(stmt)
+                continue
+            case ast.Expr(value=value) if _export_expression(value, bindings):
+                omit.add(stmt)
+                continue
+
+        # Retain imports used elsewhere and stop tracking reassigned names.
+        for node in ast.walk(stmt):
+            if isinstance(node, ast.Name):
+                used.add(node.id)
+                if isinstance(node.ctx, (ast.Store, ast.Del)):
+                    bindings.pop(node.id, None)
+            elif isinstance(node, ast.alias):
+                bindings.pop(node.asname or node.name.split(".")[0], None)
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                bindings.pop(node.name, None)
+
+    if not omit:
+        return source
+    omit.update(stmt for stmt, name in imports.items() if name not in used)
+    if len(omit) == len(statements):
+        return None
+    return _remove_statements(source, statements, omit)
 
 
-def _simple_call(node: ast.AST, name: str) -> bool:
-    return (
-        isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-        and node.func.id == name and len(node.args) == 1 and not node.keywords
-    )
+def _remove_statements(source: str, statements: list[ast.stmt], omit: set[ast.stmt]) -> str:
+    # AST columns count UTF-8 bytes. Splice the original so comments, quoting,
+    # and unrelated statements on the same line survive unchanged.
+    lines = source.encode().splitlines(keepends=True)
+    for stmt in reversed(statements):
+        if stmt not in omit:
+            continue
+        start, end = stmt.lineno - 1, stmt.end_lineno - 1
+        before = lines[start][:stmt.col_offset]
+        after = lines[end][stmt.end_col_offset:].lstrip(b" \t;")
+        if not after.strip() or after.startswith(b"#"):
+            before = before.rstrip(b" \t;")
+            if not before and not after.strip():
+                after = b""
+            elif before and after.startswith(b"#"):
+                after = b"  " + after
+        lines[start] = before + after
+        for line in range(start + 1, end + 1):
+            lines[line] = b""
+    return b"".join(lines).decode().rstrip("\r\n")
 
 
-def _export_call(call: ast.AST) -> bool:
-    if not isinstance(call, ast.Call):
+def _export_expression(value: ast.expr, bindings: dict[str, str]) -> bool:
+    match value:
+        case ast.Call(func=ast.Name(id="print" | "display"), args=[arg], keywords=[]):
+            value = arg
+            match arg:
+                case ast.Call(func=ast.Name(id="str"), args=[inner], keywords=[]):
+                    value = inner
+    if isinstance(value, ast.Name):
+        return bindings.get(value.id) == "result"
+    return _export_call(value, bindings)
+
+
+def _export_call(call: ast.expr, bindings: dict[str, str]) -> bool:
+    if not isinstance(call, ast.Call) or call.keywords:
         return False
-    function = call.func
-    return (
-        isinstance(function, ast.Attribute)
-        and function.attr == "export"
-        and isinstance(function.value, ast.Name)
-        and function.value.id == "satypdf"
-        and not call.keywords
-        and len(call.args) <= 1
-        and all(isinstance(arg, ast.Constant) and isinstance(arg.value, str) for arg in call.args)
-    )
+    match call.func:
+        case ast.Name(id=name):
+            recognized = bindings.get(name) == "function"
+        case ast.Attribute(value=ast.Name(id=name), attr="export"):
+            recognized = bindings.get(name) == "module"
+        case _:
+            return False
+    if not recognized or not call.args:
+        return recognized
+    match call.args:
+        case [ast.Constant(value=str(destination))]:
+            return (
+                destination.lower() in FORMAT_NAMES
+                or PureWindowsPath(destination).suffix.lower() in EXPORT_SUFFIXES
+            )
+        case _:
+            return False
 

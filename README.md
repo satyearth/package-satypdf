@@ -49,6 +49,8 @@ SatyPDF returns a `pathlib.Path` to the created document and **never overwrites*
 
 > You can also pass a full path such as `satypdf.export("exports/summary.pdf")` to save into another folder.
 
+PDF and Word exports omit dedicated export cells automatically. In a mixed code cell, SatyPDF removes recognized export statements and their saved confirmations while keeping other code and outputs. [How export cells are identified](docs/USAGE.md#what-appears-in-the-document)
+
 ---
 
 ## Step-by-Step Platform Guides

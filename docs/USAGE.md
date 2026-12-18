@@ -72,6 +72,21 @@ satypdf.export("report.docx")
 
 To save into another folder, pass a relative or absolute path such as `satypdf.export("output/week1.pdf")`. To capture the path silently without displaying a preview link in Jupyter, assign it to a variable (`out = satypdf.export()`).
 
+### What appears in the document
+
+For any of the six calls above, put the export in its own Python cell. Both
+formats skip that cell and its saved outputs, including the download link.
+The notebook itself stays unchanged.
+
+If you run `total = 42` and then `satypdf.export()` in the same cell, the
+document keeps `total = 42` and any unrelated saved outputs. SatyPDF removes
+the top-level export statement and complete SatyPDF confirmations. Examples
+in Markdown, strings and comments remain visible.
+
+Calls inside functions, dynamic filenames and cells with syntax Python
+cannot parse (such as IPython magics) are kept. To omit a whole cell
+explicitly, add the `satypdf-export` cell tag. Save before exporting.
+
 ---
 
 ## 3. Platform-by-Platform Instructions
