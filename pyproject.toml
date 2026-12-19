@@ -38,9 +38,9 @@ dependencies = [
 dev = ["pytest>=9.0.3,<10", "ruff>=0.6,<1", "pypdf>=6,<7"]
 
 [project.urls]
-Homepage = "https://github.com/satyearth/satypdf"
+Homepage = "https://pypi.org/project/satypdf/"
 Repository = "https://github.com/satyearth/satypdf"
-Changelog = "https://github.com/satyearth/satypdf/blob/main/CHANGELOG.md"
+Changelog = "https://pypi.org/project/satypdf/#history"
 Documentation = "https://github.com/satyearth/satypdf/blob/main/docs/USAGE.md"
 
 [tool.hatch.build]
@@ -51,7 +51,7 @@ packages = ["src/satypdf"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src", "tests", "docs", "examples/*-showcase.*", "examples/*.py",
+    "src", "tests", "docs", "examples/*-showcase.*",
     "AGENTS.md", "CHANGELOG.md", "satypdf.ipynb",
 ]
 
