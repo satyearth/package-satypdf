@@ -1,4 +1,4 @@
-# SatyPDF Beginner Usage Guide (v1.0.0)
+# SatyPDF Beginner Usage Guide (v1.0.1)
 
 SatyPDF turns a saved Python notebook (`.ipynb`) into a clean **PDF** or editable **Word (`.docx`)** document. It reads the cells and outputs already saved in the notebook—it never re-runs your code and never adds watermarks.
 

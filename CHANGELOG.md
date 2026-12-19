@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
-- Omit SatyPDF export commands and saved confirmations from PDF and DOCX while preserving unrelated code and outputs in mixed cells.
+- Skip dedicated export cells for all six calls in PDF and DOCX.
+- Remove recognized top-level exports and saved confirmations from mixed
+  cells while preserving unrelated code, outputs and documented examples.
 
 ## 1.0.0
 
@@ -56,8 +58,8 @@
 ## 0.2.1
 
 - Verify live production PyPI publication of `satypdf 0.2.1`
-  (`https://pypi.org/project/satypdf/`, matching GitHub Release `v0.2.1`
-  SHA-256 digests, clean `pip install satypdf==0.2.1`, and offline six-API
+  (`https://pypi.org/project/satypdf/`, matching local SHA-256 digests,
+  clean `pip install satypdf==0.2.1`, and offline six-API
   verification).
 - Remove unused Trusted Publishing workflow configuration
   (`.github/workflows/publish-pypi.yml` and GitHub `pypi` environment).
@@ -66,9 +68,8 @@
   shared/Anaconda `base` environments, recommending isolated environments; trim
   `satypdf.ipynb` to a minimal installation-and-usage guide.
 
-- Refine `README.md` for public GitHub (`v0.2.1`) and PyPI distribution:
-  use `pip install satypdf` (PyPI availability begins with `v0.2.1`) alongside
-  verified GitHub Releases (`v0.2.1`) and source instructions, use absolute
+- Refine `README.md` for PyPI distribution:
+  use `pip install satypdf` alongside source instructions, use absolute
   GitHub URLs and preview images, clarify sibling vs. working-directory
   destination paths, document Python `>=3.11`, all six `satypdf.export()`
   variants, collision prevention, and `UnsupportedFormatError`.

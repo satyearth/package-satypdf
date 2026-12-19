@@ -2,7 +2,6 @@
 
 Export saved Jupyter notebooks to searchable **PDF** and editable **Word (DOCX)** documents.
 
-[![Latest GitHub release](https://img.shields.io/github/v/release/satyearth/satypdf)](https://github.com/satyearth/satypdf/releases/latest)
 [![CI](https://github.com/satyearth/satypdf/actions/workflows/tests.yml/badge.svg)](https://github.com/satyearth/satypdf/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/satypdf?color=193E32)](https://pypi.org/project/satypdf/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-193E32)](https://github.com/satyearth/satypdf/blob/main/pyproject.toml)
@@ -49,7 +48,7 @@ SatyPDF returns a `pathlib.Path` to the created document and **never overwrites*
 
 > You can also pass a full path such as `satypdf.export("exports/summary.pdf")` to save into another folder.
 
-PDF and Word exports omit dedicated export cells automatically. In a mixed code cell, SatyPDF removes recognized export statements and their saved confirmations while keeping other code and outputs. [How export cells are identified](docs/USAGE.md#what-appears-in-the-document)
+PDF and Word exports omit dedicated export cells automatically. In a mixed code cell, SatyPDF removes recognized export statements and their saved confirmations while keeping other code and outputs. [How export cells are identified](https://github.com/satyearth/satypdf/blob/main/docs/USAGE.md#what-appears-in-the-document)
 
 ---
 
@@ -155,4 +154,4 @@ PDF and Word exports omit dedicated export cells automatically. In a mixed code 
 
 Requires Python 3.11 or later. Local exports were verified on Windows with Jupyter Notebook, JupyterLab, and VS Code Jupyter. Users also reported successful PDF and DOCX exports on Colab and Kaggle. See the [usage guide](https://github.com/satyearth/satypdf/blob/main/docs/USAGE.md) and [compatibility matrix](https://github.com/satyearth/satypdf/blob/main/docs/COMPATIBILITY.md) for tested versions and platform limits.
 
-[MIT License](https://github.com/satyearth/satypdf/blob/main/LICENSE) · Developed by [Satya](https://github.com/satyearth) · [Releases](https://github.com/satyearth/satypdf/releases)
+[MIT License](https://github.com/satyearth/satypdf/blob/main/LICENSE) · Developed by [Satya](https://github.com/satyearth) · [Changelog](https://github.com/satyearth/satypdf/blob/main/CHANGELOG.md)

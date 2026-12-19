@@ -12,6 +12,11 @@ The user reported successful PDF and DOCX exports with the validated RC3 candida
 
 ## Independently checked notebook platforms
 
+For 1.0.1, live smoke tests in Jupyter Notebook 7.7.0 and JupyterLab 4.7.0
+on Windows with Python 3.12.10 and IPykernel 7.4.0 verified export-cell
+exclusion in PDF and DOCX. Both retained unrelated mixed-cell content.
+The table records earlier platform checks.
+
 | Frontend | OS and Python | Automatic detection | Saved export | Live export | PDF and DOCX | Verification |
 | --- | --- | --- | --- | --- | --- | --- |
 | Jupyter Notebook 7.6.6 | Windows, Python 3.12.14 | Local kernel launch path | Verified | Unsupported | Both verified | RC3 browser verified all six calls and retrieved the exact output through each link |

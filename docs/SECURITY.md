@@ -1,8 +1,11 @@
 # Release security review
 
-## First stable candidate
+## Version 1.0.1
 
-Version 1.0.0 retains RC3’s local processing, explicit hosted file selection, bounded reads, static rendering and exclusive publication. The generated files contain the notebook content the user selects. Review saved text and image metadata before sharing a document. Existing releases and candidate distributions are retained under dist/history with SHA-256 checksums.
+Export-cell filtering runs locally on the saved snapshot. It removes recognized
+commands and confirmations from documents without changing the notebook.
+The saved notebook can still contain absolute paths. Review saved text and
+image metadata before sharing either file.
 
 ## Historical dependency findings
 
@@ -74,8 +77,8 @@ confirming zero secrets, zero machine-specific paths, zero external Word
 relationships or macros, zero PDF annotations/links, and zero known
 vulnerabilities from `pip-audit` across isolated Python 3.11.18, 3.12.10,
 3.13.18, and 3.14.10 environments as well as `pyproject.toml` dependencies.
-Post-publication checks also confirmed matching SHA-256 digests between PyPI
-`0.2.1` distributions and GitHub Release `v0.2.1` artifacts, verified a clean
+Post-publication checks also confirmed the SHA-256 digests of the PyPI
+`0.2.1` distributions, verified a clean
 isolated `pip install satypdf==0.2.1` with offline export checks, and removed
 the unused Trusted Publishing workflow and `pypi` GitHub environment.
 
@@ -88,7 +91,6 @@ locally and excluded from Git.
 Repository-local Git identity is configured with the GitHub noreply email
 (`76532016+satyearth@users.noreply.github.com`). The remote repository
 (`https://github.com/satyearth/satypdf`) is public with no embedded credentials.
-Only reviewed branches, tags, and validated release assets are published.
 
 ## VS Code shared-state probe
 

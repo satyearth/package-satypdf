@@ -121,12 +121,6 @@ Python 3.10, and all six public calls passed from a clean wheel installation.
   check. Availability is provisional until upload. The configured GitHub
   repository returned HTTP 404 to an unauthenticated request.
 
-With permission, confirm the GitHub destination, commit the reviewed files,
-push the intended branch and `v0.1.0` tag, and create the GitHub release with
-the changelog and validated artifacts. Recheck the PyPI name, configure
-Trusted Publishing, publish those same artifacts, and verify installation
-from PyPI in a clean environment.
-
 ### Final pre-publication audit
 
 - Completed the master blueprint and audited the publication candidates,
@@ -143,7 +137,7 @@ from PyPI in a clean environment.
 
 ## Phase 7 — v0.2.0 layout optimization, Colab tutorial & release preparation
 
-**Status: complete; validated across Python 3.11–3.14, ready for private GitHub v0.2.0 release.**
+**Status: complete.** Validated across Python 3.11–3.14.
 
 - [x] Refined Botanical V2 typographic hierarchy (`30pt` title, `20/15.5/12pt`
   headings with stronger above-heading breathing room), harmonized `10.0pt`
@@ -176,14 +170,12 @@ from PyPI in a clean environment.
   3.12.10, 3.13.18, and 3.14.10. Interactive native Word pagination confirmation,
   Linux/macOS, hosted Colab/Kaggle verification, and PyPI publication remain open.
 
-## Phase 8 — Public v0.2.1 GitHub & PyPI release, verification, and cleanup
+## Phase 8 — Public v0.2.1 PyPI release, verification, and cleanup
 
-**Status: complete; `v0.2.1` published on GitHub and production PyPI and verified post-release.**
+**Status: complete.** Published and verified `0.2.1` on PyPI.
 
-- [x] Audited remote GitHub visibility (`https://github.com/satyearth/satypdf`
-  verified public via HTTP 200) and preserved existing `v0.1.0` and `v0.2.0`
-  Git tags, GitHub releases, and local `dist/` archives.
-- [x] Finalized `README.md` with live PyPI badge, GitHub `v0.2.1` release badge,
+- [x] Audited public repository visibility and preserved local archives.
+- [x] Finalized `README.md` with live PyPI badge,
   Open in Colab button, absolute repository URLs, preview images, all six
   `satypdf.export()` variants, troubleshooting, and isolated-environment
   guidance explaining the `Pillow>=13.0.0,<14` vs. older `streamlit`
@@ -194,8 +186,7 @@ from PyPI in a clean environment.
   restoring `cwd` and `SATYPDF_NOTEBOOK_PATH`, resolved `.resolve()` download
   paths, and repeatable local + self-export validation (hosted Colab/Kaggle,
   Linux/macOS, and interactive native Word pagination remain unverified).
-- [x] Created GitHub Release `v0.2.1` (`SatyPDF v0.2.1 — Documentation & Public
-  Release`), verified production PyPI `satypdf 0.2.1` JSON/Simple/hash parity
+- [x] Verified production PyPI `satypdf 0.2.1` JSON/Simple/hash parity
   (`cdfb12647111f0d54e0d9300065a00e524282fb9aa9d84f37f58d5a2d1de9276` wheel and
   `6d079b7ca10a09d89c82a1cb6c34912fa1a45881e1cada59bad638467b84b65f` sdist),
   verified clean isolated `pip install satypdf==0.2.1` with offline six-call
@@ -207,16 +198,14 @@ from PyPI in a clean environment.
 
 ## Phase 9 — v0.2.2 documentation release
 
-**Status: complete.** The documentation-only release is available on
-[GitHub](https://github.com/satyearth/satypdf/releases/tag/v0.2.2) and was
+**Status: complete.** The documentation-only release was
 manually published to [PyPI](https://pypi.org/project/satypdf/0.2.2/) on
 2026-12-10.
 
 - Verified live PyPI metadata and the rendered README, including all six
   export examples, the Colab button, and both document previews.
 - Checked the JSON and Simple index records and independently downloaded both
-  distributions from PyPI and GitHub. Their SHA-256 digests match the local
-  release archives and the approved hashes in the GitHub release notes.
+  distributions from PyPI. Their SHA-256 digests matched the local archives.
 - Installed the published wheel in an isolated Windows Python 3.12.10
   environment. `pip check` and all six offline export calls passed, including
   filename collision protection and saved notebook preservation.
@@ -238,8 +227,7 @@ manually published to [PyPI](https://pypi.org/project/satypdf/0.2.2/) on
 - Verified isolated Windows wheels on Python 3.11–3.14, including upgrades
   from 0.2.1 and 0.2.2. See [compatibility](COMPATIBILITY.md) for the
   remaining platform and font limits.
-- Prepared an unpublished `0.2.3rc1` for real-user testing. The final release
-  and tag await approval.
+- Prepared an unpublished `0.2.3rc1` for real-user testing.
 
 ### RC2 saved-notebook reliability
 
@@ -280,19 +268,21 @@ manually published to [PyPI](https://pypi.org/project/satypdf/0.2.2/) on
 
 ## First stable release (v1.0.0)
 
-Version 1.0.0 descends from RC3 at fb139f2, including the RC1 and RC2 fixes. The user reported successful PDF and DOCX exports in all five notebook frontends. Independent local frontend, adapter and cross-platform evidence is recorded in COMPATIBILITY.md. The stable release shortens the freshness warning and Colab picker prompt and adds the beginner-friendly installation and usage guide. PR #1 merged into `main`, obsolete branches were deleted, local `dist/` retains only `1.0.0` artifacts, GitHub release `v1.0.0` was synchronized with `main` (`b218968`), and `satypdf 1.0.0` was published to [PyPI](https://pypi.org/project/satypdf/1.0.0/) and verified post-publication (metadata, `Documentation` URL, SHA-256 parity with GitHub `v1.0.0`, clean isolated `pip install satypdf==1.0.0`, `pip check`, and offline six-variant export with source preservation).
+Version 1.0.0 descends from RC3 at fb139f2, including the RC1 and RC2 fixes. The user reported successful PDF and DOCX exports in all five notebook frontends. Independent local frontend, adapter and cross-platform evidence is recorded in COMPATIBILITY.md. The stable release shortens the freshness warning and Colab picker prompt and adds the beginner-friendly installation and usage guide. The [1.0.0 PyPI distributions](https://pypi.org/project/satypdf/1.0.0/) were verified with SHA-256 checks, an isolated install, dependency checks and all six offline calls.
 
 Stable validation passed 106 local tests, Ruff, all 12 OS/Python matrix jobs, upgrades from published 0.2.1 and 0.2.2, pip check and the third-party dependency audit. All six wheel calls preserved saved contents offline and refused collisions. Visually reviewed the PDF and a read-only Microsoft Word rendering. Two tracked-source builds matched byte for byte and passed strict Twine and archive checks. [Validation run](https://github.com/satyearth/satypdf/actions/runs/48785124569)
 
-## Unreleased export-cell fix
+## Version 1.0.1 preparation
 
 - The user reported export commands and confirmations appearing in documents.
-  Shared extraction now removes recognized top-level exports from mixed cells
-  and skips dedicated export cells for all six calls.
+  [Commit d4ce037](https://github.com/satyearth/satypdf/commit/d4ce037)
+  filters mixed cells and skips dedicated export cells for all six calls.
+  [CI matrix](https://github.com/satyearth/satypdf/actions/runs/50375277902)
 - Verified locally on Windows with Python 3.12.10. Ruff, 137 tests and
   `pip check` passed. `pip-audit` found no known vulnerabilities in the
   isolated environment's third-party dependencies.
-- Inspected the generated PDF and a read-only copy in Microsoft Word.
-  Both preserved the Markdown example, calculation and unrelated outputs.
-  Saved feedback tests covered Jupyter, VS Code, Colab and Kaggle formats.
-  Live frontend sessions were not repeated for this fix.
+- Live Windows checks in Jupyter Notebook 7.7.0 and JupyterLab 4.7.0
+  saved actual export confirmations and exported both formats. The PDF and
+  read-only Word review confirmed the Markdown example, calculation and
+  result remained visible without export commands or confirmations.
+  VS Code, Colab and Kaggle feedback was covered by saved-output tests.
