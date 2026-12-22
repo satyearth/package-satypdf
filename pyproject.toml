@@ -39,9 +39,9 @@ dev = ["pytest>=9.0.3,<10", "ruff>=0.6,<1", "pypdf>=6,<7"]
 
 [project.urls]
 Homepage = "https://pypi.org/project/satypdf/"
-Repository = "https://github.com/satyearth/satypdf"
+Repository = "https://github.com/satyearth/package-satypdf"
 Changelog = "https://pypi.org/project/satypdf/#history"
-Documentation = "https://github.com/satyearth/satypdf/blob/main/docs/USAGE.md"
+Documentation = "https://github.com/satyearth/package-satypdf/blob/main/docs/USAGE.md"
 
 [tool.hatch.build]
 dev-mode-dirs = ["src"]

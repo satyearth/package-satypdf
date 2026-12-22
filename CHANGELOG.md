@@ -2,6 +2,10 @@
 
 See [PyPI](https://pypi.org/project/satypdf/#history) for published versions and distributions.
 
+## Unreleased
+
+- Update project, documentation, Colab and showcase links for the GitHub rename to `satyearth/package-satypdf`. The package remains `satypdf` 1.0.1.
+
 ## 1.0.1
 
 - Omit dedicated export cells for all six PDF and Word calls.

@@ -56,7 +56,7 @@ Custom filenames can include a local folder. Use `"docs"` for the default Word f
 
 ## Google Colab
 
-[Open the SatyPDF tutorial in Colab](https://colab.research.google.com/github/satyearth/satypdf/blob/main/satypdf.ipynb)
+[Open the SatyPDF tutorial in Colab](https://colab.research.google.com/github/satyearth/package-satypdf/blob/main/satypdf.ipynb)
 
 1. Connect to a Python runtime and run `%pip install satypdf` in a cell.
 2. Run your analysis and save the notebook. Make sure outputs are included when saving. Choose **File → Download → Download .ipynb** to download the current notebook with its outputs to your computer.
